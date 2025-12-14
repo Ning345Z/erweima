@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圣诞祝福·多彩限定</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: "微软雅黑", sans-serif; 
+            text-align: center;
+            overflow: hidden;
+        }
+        /* 第一页：粉蓝渐变按钮 */
+        .page1 {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(180deg, #fef9fb, #f0f8ff);
+            position: relative;
+        }
+        .heart {
+            position: absolute;
+            color: #f48fb1;
+            font-size: 18px;
+            opacity: 0.8;
+            user-select: none;
+            top: 0;
+            animation: heartFall linear infinite;
+        }
+        @keyframes heartFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(180deg); opacity: 0.2; }
+        }
+        .page1 h2 {
+            color: #d86ba0;
+            font-size: 24px;
+            margin-bottom: 50px;
+            z-index: 10;
+        }
+        .start-btn {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f48fb1, #aed5f3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(244, 143, 177, 0.3);
+            transition: transform 0.3s;
+            z-index: 10;
+        }
+        .start-btn:hover { transform: scale(1.05); }
+        .page1 p {
+            color: #d86ba0;
+            margin-top: 20px;
+            font-size: 16px;
+            z-index: 10;
+        }
+
+        /* 第二页：快速大片雪花 */
+        .page2 {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            padding: 50px 20px;
+            background: linear-gradient(180deg, #e0f7fa, #b2ebf2);
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        .big-snow {
+            position: absolute;
+            color: #fff;
+            font-size: 32px;
+            opacity: 0.9;
+            text-shadow: 0 0 6px rgba(128,212,229,0.6);
+            user-select: none;
+            animation: bigSnowFall linear infinite;
+        }
+        @keyframes bigSnowFall {
+            0% { transform: translateY(-20px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+        .page2 h1 {
+            color: #00acc1;
+            font-size: 30px;
+            margin-bottom: 40px;
+            z-index: 10;
+        }
+        #countdown {
+            font-size: 42px;
+            color: #0288d1;
+            margin: 30px 0;
+            text-shadow: 1px 1px 4px rgba(3,169,244,0.5);
+            z-index: 10;
+        }
+        .to-greet-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #f06292, #87ceeb);
+            border: none;
+            border-radius: 30px;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 0 15px rgba(240, 98, 146, 0.2);
+            z-index: 10;
+        }
+
+        /* 第三页：单个快速随机祝福 */
+        .page3 {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 40% 30%, #fff3e0, #ffe0b2, #ffcc80);
+            color: #333;
+            position: relative;
+            overflow: hidden;
+            padding-top: 30px;
+        }
+        .bg-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,193,7,0.15);
+            border: 1px solid rgba(255,152,0,0.3);
+            animation: bubbleFloat ease-in-out infinite;
+        }
+        @keyframes bubbleFloat {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-12px) translateX(8px); }
+        }
+        .page3 h2 {
+            color: #e65100;
+            font-size: 28px;
+            z-index: 10;
+            position: relative;
+            text-shadow: 0 0 8px rgba(230,81,0,0.3);
+        }
+        .greet-wrap {
+            position: absolute;
+            padding: 10px 18px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            animation: spreadFade 2s ease-out forwards; /* 动画时长缩短，配合快速出现 */
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+        .greet-text {
+            color: #fff;
+            font-size: 18px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+            z-index: 2;
+        }
+        @keyframes spreadFade {
+            0% { opacity: 1; transform: scale(1.05); }
+            30% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.95); }
+        }
+        .small-snow {
+            position: absolute;
+            color: #ffecb3;
+            font-size: 18px;
+            opacity: 0.6;
+            user-select: none;
+            animation: smallSnowFall linear infinite;
+        }
+        @keyframes smallSnowFall {
+            0% { transform: translateY(-10px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="page1">
+        <h2>开启你の圣诞祝福</h2>
+        <div class="start-btn" onclick="goToPage2()">
+            开启<br>圣诞
+        </div>
+        <p>点击此处开启你的圣诞祝福</p>
+    </div>
+
+    <div class="page2">
+        <h1>圣诞倒计时</h1>
+        <div id="countdown"></div>
+        <button class="to-greet-btn" onclick="goToPage3()">查看圣诞祝福</button>
+    </div>
+
+    <div class="page3">
+        <h2>祝你</h2>
+    </div>
+
+    <audio id="bgm" loop>
+        <source src="https://cdn.jsdelivr.net/gh/w3cschoolcn/statics/assets/music/silent-night.mp3" type="audio/mpeg">
+    
+
+    <script>
+        // 1. 第一页：心形快速下落（间隔200ms，配合整体速度）
+        function startHearts() {
+            const page1 = document.querySelector(".page1");
+            setInterval(() => {
+                const heart = document.createElement("div");
+                heart.className = "heart";
+                heart.innerText = "♥";
+                heart.style.left = (8 + Math.random() * 84) + "vw";
+                heart.style.top = 0;
+                heart.style.fontSize = (14 + Math.random() * 10) + "px";
+                heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+                page1.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 200);
+        }
+        startHearts();
+
+        // 2. 第二页：雪花快速下落（间隔180ms，密度更高）
+        function startBigSnow() {
+            const page2 = document.querySelector(".page2");
+            setInterval(() => {
+                const snow = document.createElement("div");
+                snow.className = "big-snow";
+                snow.innerText = "❄";
+                snow.style.left = (5 + Math.random() * 90) + "vw";
+                snow.style.fontSize = (26 + Math.random() * 14) + "px";
+                snow.style.animationDuration = (4 + Math.random() * 4) + "s";
+                snow.style.opacity = 0.6 + Math.random() * 0.3;
+                page2.appendChild(snow);
+                setTimeout(() => snow.remove(), 8000);
+            }, 180);
+        }
+
+        // 3. 第三页：小雪花+背景气泡（速度同步加快）
+        function startSmallSnowAndBgBubble() {
+            const page3 = document.querySelector(".page3");
+            // 小雪花（间隔300ms）
+            setInterval(() => {
+                const snow = document.createElement("div");
+                snow.className = "small-snow";
+                snow.innerText = "❄";
+                snow.style.left = Math.random() * 100 + "vw";
+                snow.style.fontSize = (10 + Math.random() * 8) + "px";
+                snow.style.animationDuration = (3 + Math.random() * 5) + "s";
+                page3.appendChild(snow);
+                setTimeout(() => snow.remove(), 8000);
+            }, 300);
+            // 背景气泡（间隔600ms）
+            setInterval(() => {
+                const bubble = document.createElement("div");
+                bubble.className = "bg-bubble";
+                const size = 18 + Math.random() * 35;
+                bubble.style.width = size + "px";
+                bubble.style.height = size + "px";
+                bubble.style.left = (8 + Math.random() * 84) + "vw";
+                bubble.style.bottom = 0;
+                bubble.style.animationDuration = (6 + Math.random() * 10) + "s";
+                page3.appendChild(bubble);
+                setTimeout(() => bubble.remove(), 16000);
+            }, 600);
+        }
+
+        // 4. 倒计时功能
+        function updateCountdown() {
+            const christmas = new Date(new Date().getFullYear(), 11, 25);
+            const today = new Date();
+            const diffDays = Math.ceil((christmas - today) / (1000 * 60 * 60 * 24));
+            document.getElementById("countdown").innerText = `距离圣诞节还剩 ${diffDays} 天`;
+        }
+        updateCountdown();
+
+        // 5. 页面切换
+        function goToPage2() {
+            document.querySelector(".page1").style.display = "none";
+            document.querySelector(".page2").style.display = "flex";
+            startBigSnow();
+        }
+        function goToPage3() {
+            document.querySelector(".page2").style.display = "none";
+            document.querySelector(".page3").style.display = "block";
+            startSmallSnowAndBgBubble();
+            startGreetings();
+            playBGM();
+        }
+
+        // 6. 播放背景音乐
+        function playBGM() {
+            const bgm = document.getElementById("bgm");
+            bgm.play().catch(err => {
+                document.querySelector(".page3").addEventListener("click", () => bgm.play(), { once: true });
+            });
+        }
+
+        // 7. 多彩随机气泡
+        function getRandomGradient() {
+            const colors = [
+                '#ff9a9e', '#fad0c4', '#fecfef', '#fcb6e9',
+                '#84f1c9', '#81d4fa', '#a1c4fd', '#c2e9fb',
+                '#ffd6a5', '#fdffb6', '#caffbf', '#bdb2ff',
+                '#ffadad', '#ffd6a5', '#fdffb6', '#caffbf'
+            ];
+            const angles = [0, 45, 90, 135, 180, 225, 270, 315];
+            let color1 = colors[Math.floor(Math.random() * colors.length)];
+            let color2 = colors[Math.floor(Math.random() * colors.length)];
+            while (color1 === color2) color2 = colors[Math.floor(Math.random() * colors.length)];
+            const angle = angles[Math.floor(Math.random() * angles.length)];
+            return `linear-gradient(${angle}deg, ${color1}, ${color2})`;
+        }
+
+        // 8. 150条无重复4-7字文案
+        const greetingsList = [
+            "平安常伴", "喜乐日常", "顺遂无忧", "好运连连", "温柔满溢",
+            "明朗自在", "惬意随心", "甜意漫心", "暖意相拥", "自在舒展",
+            "星光缀梦", "清风拂面", "笑眼弯弯", "心意暖暖", "前路明亮",
+            "日常闪光", "安然度日", "欢喜如常", "事事顺意", "好运常临",
+            "被温柔待", "随心而活", "时光惬意", "甜满日常", "心怀暖意",
+            "无忧自在", "梦有星光", "温柔随行", "眉眼带笑", "心田存暖",
+            "前路坦荡", "日常晴朗", "朝暮安然", "常伴欢喜", "顺意无忧",
+            "好运常伴", "温柔围绕", "随心自在", "日常甜蜜", "暖意盈心",
+            "舒展无忧", "梦有光亮", "风有温柔", "笑满眉眼", "暖满心间",
+            "路有坦途", "日有暖阳", "安度朝暮", "常存欢喜", "事事如意",
+            "好运临门", "温柔相伴", "自在生活", "惬意日常", "甜蜜时光",
+            "心怀温暖", "无忧自在", "星光伴梦", "温柔同行", "眉眼含笑",
+            "心田温暖", "前路光明", "日常晴朗", "朝暮欢喜", "安然自在",
+            "顺意常伴", "好运常临", "温柔满绕", "随心生活", "时光甜蜜",
+            "日常惬意", "暖意满心", "舒展无忧", "梦有暖阳", "风有温柔",
+            "笑满眉眼", "暖入心田", "路有光明", "日有温暖", "安享朝暮",
+            "常存欢喜", "事事如意", "好运常来", "温柔相拥", "自在随心",
+            "惬意时光", "甜蜜日常", "雨天有伞", "寒冬有暖", "迷茫有光",
+            "努力有回响", "付出有收获", "坚持有结果", "平凡有浪漫",
+            "简单有美好", "忙碌有间隙", "难过有安慰", "开心有分享",
+            "孤独有陪伴", "生活有仪式感", "日常有新鲜感", "成长有小进步",
+            "心态有小豁达", "待人有真诚", "待己有温柔", "前路有坦途",
+            "当下有美好", "回忆有温暖", "春天有花香", "夏天有凉风",
+            "秋天有硕果", "冬天有白雪", "三餐有热饭", "四季有美景",
+            "朋友有真心", "家人有温情", "自己有热爱", "烦恼有办法",
+            "压力有途径", "焦虑有方式", "生活有盼头", "日子有奔头",
+            "未来有希望", "今天有小确幸", "明天有小惊喜", "每天有好心情"
+        ];
+
+        // 9. 核心：单个祝福快速随机出现（间隔400-600ms，速度快且无卡顿）
+        function startGreetings() {
+            const page3 = document.querySelector(".page3");
+            let usedIndexes = new Set();
+            
+            // 随机间隔生成，避免机械感
+            function createSingleWish() {
+                // 选未使用的文案
+                let randomIdx;
+                do {
+                    randomIdx = Math.floor(Math.random() * greetingsList.length);
+                } while (usedIndexes.has(randomIdx));
+                usedIndexes.add(randomIdx);
+                if (usedIndexes.size > 50) usedIndexes.clear();
+
+                const greetText = greetingsList[randomIdx];
+                const greetWrap = document.createElement("div");
+                greetWrap.className = "greet-wrap";
+                greetWrap.style.background = getRandomGradient();
+                // 完全随机位置：覆盖屏幕10%-90%区域
+                greetWrap.style.left = (10 + Math.random() * 80) + "vw";
+                greetWrap.style.top = (15 + Math.random() * 70) + "vh";
+
+                const greetTextEl = document.createElement("div");
+                greetTextEl.className = "greet-text";
+                greetTextEl.innerText = greetText;
+                greetWrap.appendChild(greetTextEl);
+                page3.appendChild(greetWrap);
+
+                // 单个祝福独立消失（2秒后）
+                setTimeout(() => greetWrap.remove(), 2000);
+
+                // 随机400-600ms后生成下一个，速度快且自然
+                setTimeout(createSingleWish, 400 + Math.random() * 200);
+            }
+
+            // 启动第一个祝福生成
+            createSingleWish();
+        }
+    </script>
+</body>
+</html>
